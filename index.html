@@ -1,0 +1,998 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Andreas Soplanit — Marketing Specialist</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Barlow+Condensed:wght@300;400;500;600;700&family=Barlow:wght@300;400;500&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ===== DESIGN TOKENS ===== */
+    :root {
+      --black:       #0d0d0d;
+      --charcoal:    #141414;
+      --charcoal-2:  #1c1c1c;
+      --charcoal-3:  #242424;
+      --border:      #2e2e2e;
+      --muted:       #5a5a5a;
+      --silver:      #8a8a8a;
+      --off-white:   #e8e4dc;
+      --cream:       #f0ece4;
+      --white:       #f8f5f0;
+      --accent:      #c8a96e;
+      --accent-dim:  #8a6e42;
+
+      --font-display: 'Cormorant Garamond', serif;
+      --font-ui:      'Barlow Condensed', sans-serif;
+      --font-body:    'Barlow', sans-serif;
+
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+    }
+
+    /* ===== RESET ===== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--black);
+      color: var(--off-white);
+      font-family: var(--font-body);
+      font-weight: 300;
+      line-height: 1.65;
+      overflow-x: hidden;
+      cursor: default;
+    }
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; }
+
+    /* ===== GRAIN OVERLAY ===== */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 9999;
+      opacity: 0.35;
+    }
+
+    /* ===== NAV ===== */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.5rem 3rem;
+      border-bottom: 1px solid transparent;
+      transition: border-color 0.4s, background 0.4s;
+    }
+    nav.scrolled {
+      background: rgba(13,13,13,0.92);
+      border-color: var(--border);
+      backdrop-filter: blur(12px);
+    }
+    .nav-logo {
+      font-family: var(--font-ui);
+      font-size: 0.75rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--silver);
+    }
+    .nav-links {
+      display: flex;
+      gap: 2.5rem;
+      list-style: none;
+    }
+    .nav-links a {
+      font-family: var(--font-ui);
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--silver);
+      transition: color 0.25s;
+    }
+    .nav-links a:hover { color: var(--cream); }
+
+    /* ===== HAMBURGER ===== */
+    .nav-toggle {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      background: none;
+      border: none;
+      padding: 4px;
+    }
+    .nav-toggle span {
+      display: block;
+      width: 22px;
+      height: 1px;
+      background: var(--silver);
+      transition: all 0.3s var(--ease-out);
+    }
+    .nav-toggle.open span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+    .nav-toggle.open span:nth-child(2) { opacity: 0; }
+    .nav-toggle.open span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
+
+    .mobile-menu {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(13,13,13,0.97);
+      z-index: 99;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2.5rem;
+    }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu a {
+      font-family: var(--font-ui);
+      font-size: 1.5rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--off-white);
+      transition: color 0.2s;
+    }
+    .mobile-menu a:hover { color: var(--accent); }
+
+    /* ===== SECTION WRAPPER ===== */
+    section { position: relative; }
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 3rem;
+    }
+
+    /* ===== SECTION LABEL ===== */
+    .section-label {
+      font-family: var(--font-ui);
+      font-size: 0.65rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 3rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+    .section-label::after {
+      content: '';
+      display: block;
+      width: 40px;
+      height: 1px;
+      background: var(--accent-dim);
+    }
+
+    /* ===== HERO ===== */
+    #hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding-bottom: 8rem;
+      padding-top: 8rem;
+    }
+    .hero-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 3rem;
+    }
+    .hero-eyebrow {
+      font-family: var(--font-ui);
+      font-size: 0.65rem;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 2rem;
+      opacity: 0;
+      animation: fadeUp 0.8s var(--ease-out) 0.2s forwards;
+    }
+    .hero-headline {
+      font-family: var(--font-display);
+      font-size: clamp(3.5rem, 9vw, 9.5rem);
+      font-weight: 300;
+      line-height: 1.0;
+      letter-spacing: -0.01em;
+      color: var(--white);
+      margin-bottom: 2.5rem;
+      opacity: 0;
+      animation: fadeUp 0.9s var(--ease-out) 0.4s forwards;
+    }
+    .hero-headline em {
+      font-style: italic;
+      color: var(--accent);
+    }
+    .hero-sub {
+      max-width: 620px;
+      font-family: var(--font-body);
+      font-size: clamp(0.85rem, 1.2vw, 1rem);
+      font-weight: 300;
+      line-height: 1.8;
+      color: var(--silver);
+      opacity: 0;
+      animation: fadeUp 0.9s var(--ease-out) 0.6s forwards;
+    }
+    .hero-sub strong {
+      color: var(--off-white);
+      font-weight: 400;
+    }
+    .hero-scroll {
+      position: absolute;
+      bottom: 2.5rem;
+      right: 3rem;
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      font-family: var(--font-ui);
+      font-size: 0.6rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--muted);
+      opacity: 0;
+      animation: fadeUp 1s var(--ease-out) 1s forwards;
+    }
+    .hero-scroll-line {
+      width: 40px;
+      height: 1px;
+      background: var(--muted);
+      animation: scrollPulse 2s ease-in-out 1.5s infinite;
+    }
+    @keyframes scrollPulse {
+      0%, 100% { opacity: 0.3; transform: scaleX(1); }
+      50% { opacity: 1; transform: scaleX(1.2); }
+    }
+
+    .hero-divider {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 1px;
+      background: var(--border);
+    }
+
+    /* ===== ABOUT ===== */
+    #about {
+      padding: 9rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.6fr;
+      gap: 6rem;
+      align-items: start;
+    }
+    .about-left {}
+    .about-name {
+      font-family: var(--font-display);
+      font-size: clamp(2.2rem, 4vw, 4rem);
+      font-weight: 300;
+      line-height: 1.1;
+      color: var(--white);
+      margin-bottom: 2rem;
+    }
+    .about-name em { font-style: italic; color: var(--accent); }
+    .about-tags {
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+      margin-top: 3rem;
+    }
+    .about-tag {
+      font-family: var(--font-ui);
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--muted);
+      padding: 0.5rem 0;
+      border-top: 1px solid var(--border);
+    }
+    .about-right {}
+    .about-bio {
+      font-family: var(--font-display);
+      font-size: clamp(1.1rem, 1.6vw, 1.35rem);
+      font-weight: 300;
+      line-height: 1.8;
+      color: var(--off-white);
+    }
+    .about-bio p + p { margin-top: 1.5rem; }
+    .about-bio strong {
+      font-weight: 500;
+      color: var(--white);
+    }
+
+    /* ===== WORKS ===== */
+    #works {
+      padding: 9rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .works-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      margin-bottom: 5rem;
+    }
+    .works-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.2rem, 4.5vw, 4.5rem);
+      font-weight: 300;
+      line-height: 1.05;
+      color: var(--white);
+    }
+    .works-title em { font-style: italic; color: var(--accent); }
+    .works-count {
+      font-family: var(--font-ui);
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--muted);
+      padding-bottom: 0.4rem;
+    }
+
+    /* Case card */
+    .case-card {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0;
+      border-top: 1px solid var(--border);
+      padding: 4.5rem 0;
+      transition: background 0.3s;
+    }
+    .case-card:last-child { border-bottom: 1px solid var(--border); }
+    .case-card:hover { background: rgba(255,255,255,0.01); }
+
+    .case-left {}
+    .case-index {
+      font-family: var(--font-ui);
+      font-size: 0.6rem;
+      letter-spacing: 0.25em;
+      color: var(--muted);
+      margin-bottom: 1.5rem;
+      display: block;
+    }
+    .case-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.5rem, 2.8vw, 2.6rem);
+      font-weight: 400;
+      line-height: 1.15;
+      color: var(--white);
+      margin-bottom: 1.2rem;
+    }
+    .case-brand {
+      font-family: var(--font-ui);
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 2rem;
+      display: block;
+    }
+
+    /* Image placeholder / real image */
+    .case-image {
+      width: 100%;
+      aspect-ratio: 16/10;
+      background: var(--charcoal-2);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 0.75rem;
+      margin-bottom: 2rem;
+      position: relative;
+      overflow: hidden;
+      object-fit: cover; /* for <img> tags */
+    }
+    div.case-image::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, transparent 45%, rgba(200,169,110,0.04) 100%);
+    }
+    .case-image-icon {
+      width: 36px;
+      height: 36px;
+      border: 1px solid var(--border);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .case-image-icon svg { width: 16px; height: 16px; stroke: var(--muted); fill: none; }
+    .case-image-label {
+      font-family: var(--font-ui);
+      font-size: 0.6rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    /* Replace image instruction */
+    /* To add your own image: replace the <div class="case-image">...</div>
+       with: <img src="your-image.jpg" alt="description" class="case-image" style="object-fit:cover;"> */
+
+    .case-right {
+      padding-left: 4rem;
+      display: flex;
+      flex-direction: column;
+      gap: 2.5rem;
+    }
+    .case-meta-block {}
+    .case-meta-label {
+      font-family: var(--font-ui);
+      font-size: 0.6rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--accent-dim);
+      margin-bottom: 0.7rem;
+    }
+    .case-meta-text {
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+      font-weight: 300;
+      line-height: 1.75;
+      color: var(--silver);
+    }
+    .case-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-top: 0.5rem;
+    }
+    .case-link {
+      font-family: var(--font-ui);
+      font-size: 0.6rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--off-white);
+      border: 1px solid var(--border);
+      padding: 0.45rem 1rem;
+      transition: border-color 0.25s, color 0.25s, background 0.25s;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+    .case-link:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: rgba(200,169,110,0.05);
+    }
+    .case-link svg {
+      width: 10px; height: 10px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.5;
+    }
+
+    /* ===== CONTACT ===== */
+    #contact {
+      padding: 9rem 0 7rem;
+    }
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 6rem;
+      align-items: end;
+    }
+    .contact-headline {
+      font-family: var(--font-display);
+      font-size: clamp(2.5rem, 5vw, 5.5rem);
+      font-weight: 300;
+      line-height: 1.05;
+      color: var(--white);
+    }
+    .contact-headline em { font-style: italic; color: var(--accent); }
+    .contact-sub {
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+      font-weight: 300;
+      color: var(--silver);
+      margin-top: 1.5rem;
+      line-height: 1.8;
+      max-width: 400px;
+    }
+    .contact-details {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+    .contact-item {
+      padding: 1.4rem 0;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+    .contact-item:last-child { border-bottom: 1px solid var(--border); }
+    .contact-item-label {
+      font-family: var(--font-ui);
+      font-size: 0.6rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--muted);
+      min-width: 80px;
+    }
+    .contact-item-value {
+      font-family: var(--font-body);
+      font-size: 0.875rem;
+      font-weight: 300;
+      color: var(--off-white);
+      transition: color 0.25s;
+    }
+    a.contact-item-value:hover { color: var(--accent); }
+
+    /* ===== FOOTER ===== */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 2rem 3rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+    .footer-copy {
+      font-family: var(--font-ui);
+      font-size: 0.6rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    /* ===== SCROLL ANIMATIONS ===== */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.85s var(--ease-out), transform 0.85s var(--ease-out);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: none;
+    }
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+
+    /* ===== KEYFRAMES ===== */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: none; }
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 900px) {
+      .container, .hero-inner { padding: 0 1.75rem; }
+      nav { padding: 1.25rem 1.75rem; }
+      .nav-links { display: none; }
+      .nav-toggle { display: flex; }
+      footer { padding: 1.5rem 1.75rem; }
+      .hero-scroll { right: 1.75rem; }
+
+      .about-grid { grid-template-columns: 1fr; gap: 3rem; }
+      .about-tags { flex-direction: row; flex-wrap: wrap; gap: 0; }
+      .about-tag { flex: 1 1 45%; }
+
+      .works-header { flex-direction: column; align-items: flex-start; gap: 1rem; }
+      .case-card { grid-template-columns: 1fr; gap: 2rem; }
+      .case-right { padding-left: 0; }
+
+      .contact-grid { grid-template-columns: 1fr; gap: 3rem; }
+    }
+
+    @media (max-width: 560px) {
+      .hero-headline { font-size: clamp(2.8rem, 13vw, 4rem); }
+      .about-tag { flex: 1 1 100%; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav id="nav">
+    <span class="nav-logo">Andreas Soplanit</span>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#works">Works</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <button class="nav-toggle" id="navToggle" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- MOBILE MENU -->
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#about" class="mobile-link">About</a>
+    <a href="#works" class="mobile-link">Works</a>
+    <a href="#contact" class="mobile-link">Contact</a>
+  </div>
+
+  <!-- ===== HERO ===== -->
+  <section id="hero">
+    <div class="hero-inner">
+      <p class="hero-eyebrow">Marketing Specialist &nbsp;/&nbsp; Bali, Indonesia</p>
+      <h1 class="hero-headline">
+        Brands.<br>
+        <em>Experiences.</em><br>
+        Connections.
+      </h1>
+      <p class="hero-sub">
+        Brand communications, strategic partnerships, and B2C &amp; B2B marketing shaped by experience across
+        <strong>Seminyak Village</strong>, <strong>Gingersnap Bali</strong>, and <strong>Auto2000</strong>.
+      </p>
+    </div>
+    <div class="hero-scroll">
+      <span class="hero-scroll-line"></span>
+      Scroll
+    </div>
+    <div class="hero-divider"></div>
+  </section>
+
+  <!-- ===== ABOUT ===== -->
+  <section id="about">
+    <div class="container">
+      <p class="section-label reveal">About</p>
+      <div class="about-grid">
+
+        <div class="about-left reveal">
+          <h2 class="about-name">
+            Andreas<br><em>Soplanit</em>
+          </h2>
+          <div class="about-tags">
+            <span class="about-tag">Marketing Communications</span>
+            <span class="about-tag">Brand Activations</span>
+            <span class="about-tag">Strategic Partnerships</span>
+            <span class="about-tag">Digital Marketing</span>
+            <span class="about-tag">Premium Storytelling</span>
+            <span class="about-tag">Analytics</span>
+          </div>
+        </div>
+
+        <div class="about-right reveal reveal-delay-1">
+          <div class="about-bio">
+            <p>
+              I build brands from the inside out. Currently serving as <strong>Marketing Communications</strong> at Seminyak Village, one of Bali's premier lifestyle and retail destinations, I craft the narratives, activations, and partnerships that bring a brand to life well beyond its four walls.
+            </p>
+            <p>
+              Before this, I sharpened my skills as <strong>Marketing and E-commerce Coordinator at Gingersnap Bali</strong>, where I managed the brand's digital presence, drove online sales, and created content that connected a fashion label with its community. Earlier still, I built my foundation through a <strong>Marketing Communications internship at Auto2000 Head Office</strong>, Indonesia's largest Toyota authorized dealer, where I contributed to content production that reached hundreds of thousands of viewers.
+            </p>
+            <p>
+              Across every role, I am drawn to the intersection of <strong>strategy and storytelling</strong>: turning brand identity into lived experience, translating audience insight into campaigns that resonate, and building the kind of partnerships that create genuine value for everyone at the table. I work best at the edge of creative and commercial, where a sharp idea meets a clear objective.
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SELECTED WORKS ===== -->
+  <section id="works">
+    <div class="container">
+      <div class="works-header reveal">
+        <h2 class="works-title">Selected<br><em>Works</em></h2>
+        <span class="works-count">05 Case Studies</span>
+      </div>
+
+      <!-- CARD 1 -->
+      <article class="case-card reveal">
+        <div class="case-left">
+          <span class="case-index">01 / 05</span>
+          <h3 class="case-title">I ♥ Seminyak Village</h3>
+          <span class="case-brand">Seminyak Village</span>
+          <img
+            src="https://i.ibb.co.com/prv449Ht/pic-1.png"
+            alt="I Love Seminyak Village"
+            class="case-image"
+            style="width:100%; height:100%; object-fit:cover;"
+          >
+        </div>
+        <div class="case-right">
+          <div class="case-meta-block">
+            <p class="case-meta-label">Context</p>
+            <p class="case-meta-text">
+              The "I Love Seminyak Village" campaign was conceived to anchor the mall's brand identity around a single, ownable emotion: civic pride and community belonging. Rather than a one-off promotional push, the campaign was designed as a living brand platform, woven into every touchpoint across the year. It manifested through social media content series, a community fun run that activated the surrounding neighbourhood, co-branded photobox installations carrying the heart motif, influencer and tenant partnership takeovers, pop-up activations within the mall, and seasonal content drops timed to key lifestyle moments in Bali's calendar.
+            </p>
+          </div>
+          <div class="case-meta-block">
+            <p class="case-meta-label">Communication Focus</p>
+            <p class="case-meta-text">
+              Emotional brand building through a consistent, repeatable visual and verbal identity. The heart symbol served as both a logo extension and a call to participation, inviting tenants, visitors, content creators, and partners to express their own connection to Seminyak Village under one unified tagline.
+            </p>
+          </div>
+          <div class="case-meta-block">
+            <p class="case-meta-label">Impact</p>
+            <p class="case-meta-text">
+              Significantly elevated brand awareness and recognition through the "I Love Seminyak Village" tagline, turning a marketing message into a community identifier. The repeated visual presence across partner activations, user-generated content, and physical installations reinforced recall and deepened audience affinity with the mall as a destination, not just a retail venue.
+            </p>
+          </div>
+          <div class="case-meta-block">
+            <p class="case-meta-label">Link to Work</p>
+            <div class="case-links">
+              <a href="https://www.instagram.com/p/DX8RdQWx2pC/" target="_blank" class="case-link">
+                <svg viewBox="0 0 24 24"><path d="M7 17L17 7M7 7h10v10"/></svg>
+                SV x Uncle Box
+              </a>
+              <a href="https://www.instagram.com/p/DW2-3QMkeTJ/?img_index=1" target="_blank" class="case-link">
+                <svg viewBox="0 0 24 24"><path d="M7 17L17 7M7 7h10v10"/></svg>
+                Main-Main with Kaileigh
+              </a>
+              <a href="https://www.instagram.com/p/DXGsSDtEX_x/" target="_blank" class="case-link">
+                <svg viewBox="0 0 24 24"><path d="M7 17L17 7M7 7h10v10"/></svg>
+                Selfie Mirror
+              </a>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- CARD 2 -->
+      <article class="case-card reveal">
+        <div class="case-left">
+          <span class="case-index">02 / 05</span>
+          <h3 class="case-title">Made in Bali</h3>
+          <span class="case-brand">Seminyak Village</span>
+          <img
+            src="https://i.ibb.co.com/nsvV1D3h/pic-2.png"
+            alt="Made in Bali"
+            class="case-image"
+            style="width:100%; height:100%; object-fit:cover;"
+          >
+        </div>
+        <div class="case-right">
+          <div class="case-meta-block">
+            <p class="case-meta-label">Context</p>
+            <p class="case-meta-text">
+              "Made in Bali" is an ongoing editorial content series that shines a spotlight on mall tenants whose products are genuinely rooted in Bali: in its craftsmanship, its culture, and its community. The series profiles brands such as BAKED., Buddha Wear, and other local artisan labels, exploring their origin stories, production methods, and the people behind them. Each episode was crafted to feel more like a brand documentary than standard retail content, giving local makers a platform that matched the premium character of the mall.
+            </p>
+          </div>
+          <div class="case-meta-block">
+            <p class="case-meta-label">Communication Focus</p>
+            <p class="case-meta-text">
+              Purposeful brand storytelling centred on local identity and authenticity. By positioning Seminyak Village as a curator and champion of homegrown talent, the series reinforced the mall's role within Bali's creative economy while offering audiences a reason to shop with intention and pride.
+            </p>
+          </div>
+          <div class="case-meta-block">
+            <p class="case-meta-label">Impact</p>
+            <p class="case-meta-text">
+              Drove meaningful visibility for participating local brands, introducing them to new audiences beyond their immediate customer base. The series strengthened tenant relationships and positioned Seminyak Village as a genuine advocate for Bali-made products, generating organic sharing from featured brands and their communities.
+            </p>
+          </div>
+          <div class="case-meta-block">
+            <p class="case-meta-label">Link to Work</p>
+            <div class="case-links">
+              <a href="https://www.instagram.com/p/DONNTjskXWM/" target="_blank" class="case-link">
+                <svg viewBox="0 0 24 24"><path d="M7 17L17 7M7 7h10v10"/></svg>
+                Made in Bali with BAKED.
+              </a>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- CARD 3 -->
+      <article class="case-card reveal">
+        <div class="case-left">
+          <span class="case-index">03 / 05</span>
+          <h3 class="case-title">Run Around the Village</h3>
+          <span class="case-brand">Seminyak Village</span>
+          <img
+            src="https://i.ibb.co.com/BHYqnFvq/pic-3.jpg"
+            alt="Run Around the Village"
+            class="case-image"
+            style="width:100%; height:100%; object-fit:cover;"
+          >
+        </div>
+        <div class="case-right">
+          <div class="case-meta-block">
+            <p class="case-meta-label">Context</p>
+            <p class="case-meta-text">
+              Run Around the Village is Seminyak Village's community fun run initiative, designed to bring the mall into the heart of Bali's active lifestyle scene. The event was developed in partnership with Rise Run Bali, a local run club based in Canggu, alongside tenant brands such as The Compound and Optik Tunggal. Each volume of the series created a physical gathering point that blended movement, community, and brand experience in one activation.
+            </p>
+          </div>
+          <div class="case-meta-block">
+            <p class="case-meta-label">Communication Focus</p>
+            <p class="case-meta-text">
+              Experiential marketing and community partnership. The activation moved the brand off-screen and into real life, positioning Seminyak Village as a destination that supports healthy, connected living. Partner co-branding across each volume extended reach across multiple audience segments simultaneously.
+            </p>
+          </div>
+          <div class="case-meta-block">
+            <p class="case-meta-label">Impact</p>
+            <p class="case-meta-text">
+              Built direct, in-person engagement with Bali's active and health-conscious community. Generated organic social content from participants and partner brands, expanded the mall's visibility within the run club ecosystem, and established a recurring event format that grows in scale and partnership value with each edition.
+            </p>
+          </div>
+          <div class="case-meta-block">
+            <p class="case-meta-label">Link to Work</p>
+            <div class="case-links">
+              <a href="https://www.instagram.com/p/DVYBdvJEbWB/" target="_blank" class="case-link">
+                <svg viewBox="0 0 24 24"><path d="M7 17L17 7M7 7h10v10"/></svg>
+                Vol. 1 x The Compound
+              </a>
+              <a href="https://www.instagram.com/p/DXn8Al_EQ6j/" target="_blank" class="case-link">
+                <svg viewBox="0 0 24 24"><path d="M7 17L17 7M7 7h10v10"/></svg>
+                Vol. 1 x Optik Tunggal
+              </a>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- CARD 4 -->
+      <article class="case-card reveal">
+        <div class="case-left">
+          <span class="case-index">04 / 05</span>
+          <h3 class="case-title">How to Dress Up with Jaya</h3>
+          <span class="case-brand">Gingersnap Bali</span>
+          <img
+            src="https://i.ibb.co.com/3msXSdWN/pic-4.png"
+            alt="How to Dress Up with Jaya"
+            class="case-image"
+            style="width:100%; height:100%; object-fit:cover;"
+          >
+        </div>
+        <div class="case-right">
+          <div class="case-meta-block">
+            <p class="case-meta-label">Context</p>
+            <p class="case-meta-text">
+              "How to Dress Up with Jaya" is a fashion content episode produced for Gingersnap Bali's social media channels, featuring a collaboration with Lucinta Luna, one of Indonesia's most recognizable and culturally influential public figures. Known for her bold personal style and massive social following, Lucinta brought authentic character to the brand's collection, showcasing key looks in a format that felt more like editorial entertainment than conventional influencer advertising. The episode was produced to introduce Gingersnap's best-selling pieces to a wider Indonesian audience through the lens of personality-driven fashion storytelling.
+            </p>
+          </div>
+          <div class="case-meta-block">
+            <p class="case-meta-label">Communication Focus</p>
+            <p class="case-meta-text">
+              Influencer-led product storytelling with strong entertainment value. By pairing Gingersnap's collections with Lucinta's distinct persona, the content bridged fashion aspiration with pop culture relevance, driving both brand awareness and direct product interest among a new audience segment.
+            </p>
+          </div>
+          <div class="case-meta-block">
+            <p class="case-meta-label">Impact</p>
+            <p class="case-meta-text">
+              Reached up to 45,000 views, significantly exceeding typical organic content benchmarks for the brand. The collaboration amplified Gingersnap Bali's visibility across Lucinta Luna's highly engaged follower base, translated into increased profile visits and product enquiries, and demonstrated the value of pairing the right voice with the right product at the right moment.
+            </p>
+          </div>
+          <div class="case-meta-block">
+            <p class="case-meta-label">Link to Work</p>
+            <div class="case-links">
+              <a href="https://www.instagram.com/reel/DLcSmGiCY5Z/?hl=en" target="_blank" class="case-link">
+                <svg viewBox="0 0 24 24"><path d="M7 17L17 7M7 7h10v10"/></svg>
+                Feat. Lucinta Luna
+              </a>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- CARD 5 -->
+      <article class="case-card reveal">
+        <div class="case-left">
+          <span class="case-index">05 / 05</span>
+          <h3 class="case-title">Automotive Review: Tanya Auto</h3>
+          <span class="case-brand">Auto2000</span>
+          <img
+            src="https://i.ibb.co.com/d05mScxJ/pic-5.png"
+            alt="Automotive Review: Tanya Auto"
+            class="case-image"
+            style="width:100%; height:100%; object-fit:cover;"
+          >
+        </div>
+        <div class="case-right">
+          <div class="case-meta-block">
+            <p class="case-meta-label">Context</p>
+            <p class="case-meta-text">
+              During my internship at Auto2000 Head Office, Indonesia's largest Toyota authorized dealer with a nationwide network of branches, I contributed to the "Tanya Auto" content series: a video review format produced to educate and engage consumers considering a Toyota purchase. Each episode explored a specific model in depth, covering performance, design, technology, and ownership value. The series was developed to close the gap between dealership content and the kind of informative, accessible automotive media that modern car buyers actually seek out before making a decision.
+            </p>
+          </div>
+          <div class="case-meta-block">
+            <p class="case-meta-label">Communication Focus</p>
+            <p class="case-meta-text">
+              Consumer education through compelling automotive storytelling. The episodes were designed to build purchase confidence, address real buyer questions, and position Auto2000 as a trusted source of automotive expertise rather than a conventional sales channel.
+            </p>
+          </div>
+          <div class="case-meta-block">
+            <p class="case-meta-label">Impact</p>
+            <p class="case-meta-text">
+              Generated up to 130,000 views per episode, demonstrating strong audience appetite for in-depth, trustworthy automotive content in the Indonesian market. The series contributed to measurable engagement growth on the brand's YouTube channel, helped audiences navigate complex purchase decisions through clear and credible information, and reinforced Auto2000's authority as the definitive destination for Toyota ownership in Indonesia.
+            </p>
+          </div>
+          <div class="case-meta-block">
+            <p class="case-meta-label">Link to Work</p>
+            <div class="case-links">
+              <a href="https://www.youtube.com/watch?v=z7g5LlaAMTk" target="_blank" class="case-link">
+                <svg viewBox="0 0 24 24"><path d="M7 17L17 7M7 7h10v10"/></svg>
+                Toyota Innova Zenix
+              </a>
+              <a href="https://www.youtube.com/watch?v=2fh03d8eo6E" target="_blank" class="case-link">
+                <svg viewBox="0 0 24 24"><path d="M7 17L17 7M7 7h10v10"/></svg>
+                Toyota bZ4X
+              </a>
+            </div>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- ===== CONTACT ===== -->
+  <section id="contact">
+    <div class="container">
+      <p class="section-label reveal">Contact</p>
+      <div class="contact-grid">
+
+        <div class="reveal">
+          <h2 class="contact-headline">
+            Let's build<br>something<br><em>worth remembering.</em>
+          </h2>
+          <p class="contact-sub">
+            Open to brand partnerships, communications projects, and marketing roles across Bali and beyond.
+          </p>
+        </div>
+
+        <div class="contact-details reveal reveal-delay-1">
+          <div class="contact-item">
+            <span class="contact-item-label">Phone</span>
+            <a href="tel:+6289692349627" class="contact-item-value">+62 896 923 496 27</a>
+          </div>
+          <div class="contact-item">
+            <span class="contact-item-label">Email</span>
+            <a href="mailto:andrsoplanit@gmail.com" class="contact-item-value">andrsoplanit@gmail.com</a>
+          </div>
+          <div class="contact-item">
+            <span class="contact-item-label">LinkedIn</span>
+            <a href="https://www.linkedin.com/in/andreas-soplanit-49ab98245/" target="_blank" class="contact-item-value">Andreas Soplanit</a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer>
+    <span class="footer-copy">&copy; 2025 Andreas Soplanit. All rights reserved.</span>
+    <span class="footer-copy">Marketing Specialist &mdash; Bali, Indonesia</span>
+  </footer>
+
+  <!-- ===== JAVASCRIPT ===== -->
+  <script>
+    // --- Nav scroll effect ---
+    const nav = document.getElementById('nav');
+    window.addEventListener('scroll', () => {
+      nav.classList.toggle('scrolled', window.scrollY > 60);
+    });
+
+    // --- Mobile menu toggle ---
+    const toggle = document.getElementById('navToggle');
+    const menu = document.getElementById('mobileMenu');
+    toggle.addEventListener('click', () => {
+      const open = menu.classList.toggle('open');
+      toggle.classList.toggle('open', open);
+      document.body.style.overflow = open ? 'hidden' : '';
+    });
+    document.querySelectorAll('.mobile-link').forEach(link => {
+      link.addEventListener('click', () => {
+        menu.classList.remove('open');
+        toggle.classList.remove('open');
+        document.body.style.overflow = '';
+      });
+    });
+
+    // --- Scroll reveal ---
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+    reveals.forEach(el => observer.observe(el));
+  </script>
+
+</body>
+</html>
